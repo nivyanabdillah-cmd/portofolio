@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Mukhammad Nivyan Abdillah</title>
+    <meta name="description" content="Portofolio Desain Grafis - Alumni SMK Darut Taqwa. Spesialis Vector & Branding.">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary: #6366F1; /* Indigo */
+            --primary-dark: #4F46E5;
+            --accent: #EC4899; /* Pink */
+            --dark: #1E293B;
+            --light: #F8FAFC;
+            --text: #475569;
+            --white: #FFFFFF;
+            --radius: 12px;
+            --shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section { padding: 80px 0; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: var(--white);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 span { color: var(--primary); }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .btn-group { display: flex; gap: 15px; }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        .hero-img {
+            position: relative;
+            text-align: center;
+        }
+
+        /* FOTO DIBUAT BULAT SEKARANG */
+        .hero-img img {
+            width: 320px;
+            height: 320px; /* Supaya bulat sempurna, tinggi & lebar harus sama */
+            object-fit: cover; /* Agar foto tidak gepeng, tapi tetap tengah (crop) */
+            border-radius: 50%; /* Membuatnya bulat sempurna */
+            border: 8px solid white; /* Border putih agar lebih menonjol */
+            box-shadow: var(--shadow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- ABOUT --- */
+        .about-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-top: -50px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .school-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #EEF2FF;
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        /* --- SKILLS --- */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .section-desc {
+            text-align: center;
+            color: #94A3B8;
+            margin-bottom: 50px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-box {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid #E2E8F0;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-icon { font-size: 3rem; margin-bottom: 20px; color: var(--primary); }
+        .skill-name { font-weight: 700; font-size: 1.2rem; color: var(--dark); margin-bottom: 5px; }
+        .skill-detail { font-size: 0.9rem; color: #64748B; }
+
+        /* --- EXPERIENCE --- */
+        .exp-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .exp-header {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .exp-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            background: #EEF2FF;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .exp-content h3 { font-size: 1.5rem; color: var(--dark); margin-bottom: 5px; }
+        .exp-content h4 { color: var(--primary); font-weight: 600; margin-bottom: 10px; font-size: 1.1rem; }
+        .exp-content .duration { color: #64748B; font-size: 0.95rem; margin-bottom: 20px; display: block; }
+        .exp-content li { margin-bottom: 10px; display: flex; align-items: start; gap: 10px; }
+        .exp-content i { color: var(--accent); margin-top: 5px; }
+
+        /* --- PROJECTS (EMPTY STATE STYLE) --- */
+        .empty-portfolio {
+            background: white;
+            border-radius: var(--radius);
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 2px dashed #E2E8F0;
+        }
+
+        .empty-portfolio i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-portfolio h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .empty-portfolio p {
+            color: #64748B;
+            max-width: 500px;
+            margin: 0 auto 25px;
+        }
+
+        /* --- CONTACT --- */
+        .contact-section {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            padding: 60px 20px;
+            margin: 60px 24px;
+        }
+
+        .contact-email {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin: 20px 0;
+            display: block;
+            text-decoration: none;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        /* Style baru untuk tombol WA dengan nomor */
+        .contact-wa-link {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        
+        .contact-wa-link:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #94A3B8;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text p { margin: 0 auto 30px; }
+            .btn-group { justify-content: center; }
+            .hero-img img { width: 250px; height: 250px; margin: 0 auto; }
+            .exp-header { flex-direction: column; align-items: center; text-align: center; }
+            .exp-content li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h2>Visual Designer</h2>
+                <h1>Halo, saya <br><span>Mukhammad Nivyan</span><br>Abdillah.</h1>
+                <p>Lulusan terbaik jurusan Desain Komunikasi Visual dari SMK Darut Taqwa. Spesialis dalam pembuatan logo, ilustrasi vektor, dan branding visual.</p>
+                <div class="btn-group">
+                    <a href="#projects" class="btn btn-primary">Lihat Karya Saya</a>
+                    <a href="#contact" class="btn btn-outline">Kontak Saya</a>
+                </div>
+            </div>
+            <div class="hero-img">
+                <!-- FOTO TERBARU ANDA (LINGKARAN) -->
+                <img src="https://z-cdn-media.chatglm.cn/files/d8cd28b4-8583-44c5-8b66-cf8d8b0cabbd.jpeg?auth_key=1877800547-12a3014df7d145ec892566526d300532-0-6275b7af44d6cf47ceb95443e079182e" alt="Mukhammad Nivyan Abdillah">
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <div class="container">
+        <div class="about-card">
+            <div class="school-badge">
+                <i class="fas fa-graduation-cap"></i> Alumni SMK Darut Taqwa
+            </div>
+            <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 15px;">Menyulap Ide Menjadi Visual</h2>
+            <p>
+                Saya adalah seorang desainer muda yang fokus pada presisi dan estetika visual. 
+                Dengan latar belakang pendidikan vokasi yang kuat, saya terbiasa mengerjakan proyek desain dengan ketepatan waktu dan standar industri yang tinggi. 
+                Keahlian utama saya terletak pada manipulasi vektor yang tajam menggunakan Adobe Illustrator dan Corel Draw.
+            </p>
+        </div>
+    </div>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Keahlian Teknis</h2>
+            <p class="section-desc">Alat yang saya kuasai untuk menghasilkan karya terbaik.</p>
+            
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <i class="fab fa-adobe skill-icon"></i>
+                    <div class="skill-name">Adobe Illustrator</div>
+                    <div class="skill-detail">Logo, Vector Art, Iconography</div>
+                </div>
+                <div class="skill-box">
+                    <i class="fas fa-bezier-curve skill-icon"></i>
+                    <div class="skill-name">Corel Draw</div>
+                    <div class="skill-detail">Layout, Brochure, Packaging</div>
+                </div>
+                <div class="skill-box">
+                    <i class="fas fa-pen-nib skill-icon"></i>
+                    <div class="skill-name">Ilustrasi Digital</div>
+                    <div class="skill-detail">Character Design, Flat Design</div>
+                </div>
+                <div class="skill-box">
+                    <i class="fas fa-layer-group skill-icon"></i>
+                    <div class="skill-name">Branding Visual</div>
+                    <div class="skill-detail">Identity System, Stationery</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Pengalaman Kerja</h2>
+            <p class="section-desc">Membuktikan komitmen saya melalui kontribusi nyata di industri.</p>
+
+            <div class="exp-card">
+                <div class="exp-header">
+                    <div class="exp-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="exp-content">
+                        <h3>Magang & Helper (Graphic Designer)</h3>
+                        <h4>PT MEDIA BERKAH AMANAH</h4>
+                        <span class="duration"><i class="far fa-clock"></i> 9 Bulan Total (6 Bulan Magang + 3 Bulan Bantuan)</span>
+                        
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Melaksanakan magang selama 6 bulan dengan fokus pada pembuatan desain grafis untuk kebutuhan perusahaan.</li>
+                            <li><i class="fas fa-check-circle"></i> Dipercaya oleh perusahaan untuk melanjutkan kontribusi membantu tim selama 3 bulan tambahan pasca-magang.</li>
+                            <li><i class="fas fa-check-circle"></i> Terbiasa bekerja dengan deadline yang ketat dan koordinasi tim yang efektif.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION (KOSONG) -->
+    <section id="projects" style="background: #F1F5F9;">
+        <div class="container">
+            <h2 class="section-title">Portofolio Pilihan</h2>
+            <p class="section-desc">Kumpulan karya desain yang pernah saya kerjakan selama masa sekolah dan magang.</p>
+
+            <!-- Placeholder / Empty State -->
+            <div class="empty-portfolio">
+                <i class="fas fa-layer-group"></i>
+                <h3>Sedang Dalam Pembaruan</h3>
+                <p>
+                    Bagian portofolio sedang disiapkan untuk menampilkan karya terbaru saya yang lebih fresh dan relevan.
+                </p>
+                <a href="#contact" class="btn btn-primary" style="padding: 10px 25px; font-size: 0.9rem;">
+                    Hubungi Saya untuk Sampel
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <div id="contact" class="container">
+        <div class="contact-section">
+            <h2>Siap Berkolaborasi?</h2>
+            <p style="color: #CBD5E1; margin-top: 10px;">Saya terbuka untuk kesempatan kerja full-time, freelance, atau proyek magang.</p>
+            
+            <!-- EMAIL -->
+            <a href="mailto:nivyanabdillah@gmail.com" class="contact-email">nivyanabdillah@gmail.com</a>
+            
+            <!-- WHATSAPP (Hanya WA yang ditambahkan) -->
+            <a href="https://wa.me/6289676220227" class="contact-wa-link">
+                <i class="fab fa-whatsapp" style="font-size: 1.5rem; color: var(--accent);"></i>
+                +62-896-7622-0227
+            </a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2023 Mukhammad Nivyan Abdillah. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
